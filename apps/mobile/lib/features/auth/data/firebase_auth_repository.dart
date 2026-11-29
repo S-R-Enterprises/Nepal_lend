@@ -202,6 +202,13 @@ AppFailure mapFirebaseAuthError({required String code, String? message}) =>
       'session-expired' ||
       'code-expired' =>
         const AppFailure('invalid_code', 'That code is not correct.'),
+      'configuration-not-found' ||
+      'auth/configuration-not-found' ||
+      'configuration_not_found' =>
+        const AppFailure(
+          'phone_auth_configuration',
+          'Firebase phone sign-in is not configured for this app. Check the Phone provider, Android SHA-1/SHA-256 fingerprints and SMS region policy in Firebase Console, then try again.',
+        ),
       'too-many-requests' => const AppFailure(
           'rate_limited',
           'Too many attempts. Please wait a moment and try again.',

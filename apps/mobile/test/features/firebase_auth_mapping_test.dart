@@ -20,6 +20,18 @@ void main() {
       }
     });
 
+    test('maps configuration errors to an actionable message', () {
+      for (final code in <String>[
+        'configuration-not-found',
+        'auth/configuration-not-found',
+        'configuration_not_found',
+      ]) {
+        final failure = mapFirebaseAuthError(code: code);
+        expect(failure.code, 'phone_auth_configuration');
+        expect(failure.message, contains('SHA-1/SHA-256 fingerprints'));
+      }
+    });
+
     test('maps throttling, offline and disabled accounts', () {
       expect(mapFirebaseAuthError(code: 'too-many-requests').code, 'rate_limited');
       expect(
